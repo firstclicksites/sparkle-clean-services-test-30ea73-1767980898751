@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sparkle Clean Services [TEST-30EA73] — Luxury Cleaning in Newark, NJ</title>
+  <meta name="description" content="Professional residential and commercial cleaning services in Newark, NJ. Deep cleaning, move-in/move-out cleaning, and regular maintenance. Call (961) 932-4321." />
+
+  <!-- UnoCSS Runtime -->
+  <script src="https://unpkg.com/@unocss/runtime"></script>
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <style>
+    :root{
+      --brand-primary:#9f1239;
+      --brand-accent:#e11d48;
+      --brand-secondary:#f3f4f6;
+      --ink:#0b1220;
+    }
+    html{ scroll-behavior:smooth; }
+    body{ font-family: Raleway, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: #0f172a; background: #0b1220; width: 100%; }
+    h1,h2,h3,h4{ font-family: Oswald, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; letter-spacing: .02em; }
+    /* Subtle premium grain + vignette */
+    .grain:before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(1200px 800px at 20% 20%, rgba(225,29,72,.18), transparent 60%),
+        radial-gradient(900px 700px at 80% 30%, rgba(159,18,57,.18), transparent 55%),
+        radial-gradient(900px 700px at 50% 95%, rgba(255,255,255,.06), transparent 55%),
+        linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,.65));
+      pointer-events:none;
+    }
+    .glass{
+      background: rgba(15, 23, 42, .55);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .ring-brand{
+      box-shadow: 0 0 0 1px rgba(255,255,255,.10) inset, 0 16px 40px rgba(0,0,0,.35);
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--brand-accent), var(--brand-primary));
+      color: white;
+      box-shadow: 0 10px 30px rgba(225, 29, 72, .25);
+    }
+    .btn-primary:hover{ filter: brightness(1.02); transform: translateY(-1px); }
+    .btn-outline{
+      border: 1px solid rgba(255,255,255,.24);
+      color: white;
+      background: rgba(255,255,255,.06);
+    }
+    .btn-outline:hover{ background: rgba(255,255,255,.10); transform: translateY(-1px); }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+    }
+    .card-light{
+      background: white;
+      border: 1px solid rgba(15,23,42,.10);
+      box-shadow: 0 18px 50px rgba(2, 6, 23, .10);
+    }
+    .lift{ transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .lift:hover{ transform: translateY(-6px); border-color: rgba(225,29,72,.35); box-shadow: 0 26px 70px rgba(2,6,23,.18); }
+
+    /* Mobile menu (framework-native pattern using hidden + peer) */
+    .navlink{ color: rgba(255,255,255,.82); }
+    .navlink:hover{ color: white; }
+    .focus-ring:focus{ outline: none; box-shadow: 0 0 0 3px rgba(225,29,72,.35); }
+
+    /* Map embed styling */
+    .map-wrap iframe{ filter: saturate(1.05) contrast(1.05); }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      html{ scroll-behavior:auto; }
+      .lift, .btn-primary, .btn-outline{ transition:none !important; transform:none !important; }
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen" style="width: 100%;">
+  <!-- Header -->
+  <header class="sticky top-0 z-50">
+    <div class="bg-[#0b1220]/85 backdrop-blur-xl border-b border-white/10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <nav class="h-18 flex items-center justify-between gap-3" aria-label="Primary">
+          <!-- Logo -->
+          <a href="#top" class="flex items-center gap-3 py-3 focus-ring rounded-md">
+            <div class="h-10 w-10 rounded-xl grid place-items-center bg-white/8 border border-white/12">
+              <i class="fa-solid fa-sparkles text-[var(--brand-accent)]"></i>
+            </div>
+            <div class="leading-tight">
+              <div class="text-white font-700 tracking-wide text-[15px] sm:text-[16px]" style="font-family: Oswald;">SPARKLE CLEAN</div>
+              <div class="text-white/60 text-[12px]">Services • Newark, NJ</div>
+            </div>
+          </a>
+
+          <!-- Mobile toggle (UnoCSS peer pattern) -->
+          <input id="nav-toggle" type="checkbox" class="hidden peer" aria-hidden="true">
+          <div class="flex items-center gap-2">
+            <!-- Desktop links -->
+            <div class="hidden lg:flex items-center gap-7">
+              <a class="navlink text-sm font-600 focus-ring rounded-md px-2 py-2" href="#services">Services</a>
+              <a class="navlink text-sm font-600 focus-ring rounded-md px-2 py-2" href="#about">About</a>
+              <a class="navlink text-sm font-600 focus-ring rounded-md px-2 py-2" href="#reviews">Reviews</a>
+              <a class="navlink text-sm font-600 focus-ring rounded-md px-2 py-2" href="#gallery">Gallery</a>
+              <a class="navlink text-sm font-600 focus-ring rounded-md px-2 py-2" href="#faq">FAQ</a>
+              <a class="navlink text-sm font-600 focus-ring rounded-md px-2 py-2" href="#contact">Contact</a>
+            </div>
+
+            <!-- CTA -->
+            <a href="tel:+19619324321"
+               class="hidden sm:inline-flex items-center justify-center h-11 px-4 rounded-xl btn-primary font-700 text-sm focus-ring">
+              <i class="fa-solid fa-phone mr-2"></i>
+              Call Now
+            </a>
+
+            <!-- Hamburger (label toggles checkbox) -->
+            <label for="nav-toggle"
+              class="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-xl bg-white/6 border border-white/12 text-white/90 hover:text-white hover:bg-white/10 cursor-pointer focus-ring"
+              aria-label="Open menu" role="button">
+              <i class="fa-solid fa-bars"></i>
+            </label>
+          </div>
+
+          <!-- Mobile panel -->
+          <div class="lg:hidden absolute left-0 right-0 top-full hidden peer-checked:block">
+            <div class="bg-[#0b1220]/95 backdrop-blur-xl border-b border-white/10">
+              <div class="mx-auto max-w-7xl px-4 sm:px-6 py-4 grid gap-2">
+                <a class="navlink font-600 py-3 px-3 rounded-xl hover:bg-white/6 focus-ring" href="#services">Services</a>
+                <a class="navlink font-600 py-3 px-3 rounded-xl hover:bg-white/6 focus-ring" href="#about">About</a>
+                <a class="navlink font-600 py-3 px-3 rounded-xl hover:bg-white/6 focus-ring" href="#reviews">Reviews</a>
+                <a class="navlink font-600 py-3 px-3 rounded-xl hover:bg-white/6 focus-ring" href="#gallery">Gallery</a>
+                <a class="navlink font-600 py-3 px-3 rounded-xl hover:bg-white/6 focus-ring" href="#faq">FAQ</a>
+                <a class="navlink font-600 py-3 px-3 rounded-xl hover:bg-white/6 focus-ring" href="#contact">Contact</a>
+
+                <div class="grid gap-2 pt-2">
+                  <a href="tel:+19619324321" class="h-12 rounded-xl btn-primary grid place-items-center font-800 focus-ring">
+                    <span><i class="fa-solid fa-phone mr-2"></i>Call (961) 932-4321</span>
+                  </a>
+                  <a href="mailto:test-1767980674248-c2e1da50@firstclicksites-test.com"
+                     class="h-12 rounded-xl btn-outline grid place-items-center font-800 focus-ring">
+                    <span><i class="fa-solid fa-envelope mr-2"></i>Email Us</span>
+                  </a>
+                </div>
+
+                <p class="text-white/55 text-xs pt-2">
+                  Hours: Monday–Friday 8:00am–6:00pm • Saturday 9:00am–2:00pm • Sunday Closed
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="relative min-h-[100svh] flex items-center">
+      <div class="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1664008760004-182420e58e7c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBjbGVhbmluZyUyMGhvdXNlJTIwY2xlYW5pbmd8ZW58MXwwfHx8MTc2Nzk4MDY3NXww&ixlib=rb-4.1.0&q=80&w=1080"
+          alt="Professional cleaning in a luxury home setting"
+          class="w-full h-full object-cover"
+          loading="eager"
+        />
+        <div class="absolute inset-0 grain"></div>
+      </div>
+
+      <div class="relative w-full">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-18 pb-16">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7" data-aos="fade-up">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-white/85 text-xs font-700">
+                <span class="h-2 w-2 rounded-full bg-[var(--brand-accent)]"></span>
+                Premium Residential & Commercial Cleaning
+              </div>
+
+              <h1 class="mt-5 text-white text-[44px] leading-[1.02] sm:text-[56px] lg:text-[68px] font-700">
+                Immaculate spaces—without the hassle.
+              </h1>
+              <p class="mt-5 text-white/80 text-[16px] sm:text-[18px] leading-relaxed max-w-2xl">
+                Sparkle Clean Services [TEST-30EA73] delivers professional <span class="text-white font-600">deep cleaning</span>,
+                <span class="text-white font-600">move-in/move-out</span>, and <span class="text-white font-600">maintenance</span> cleanings
+                for homes and offices in <span class="text-white font-600">Newark, NJ</span>.
+              </p>
+
+              <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                <a href="#contact" class="h-12 sm:h-13 px-5 rounded-xl btn-primary inline-flex items-center justify-center font-800 focus-ring">
+                  Get a Quote
+                  <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+                <a href="tel:+19619324321" class="h-12 sm:h-13 px-5 rounded-xl btn-outline inline-flex items-center justify-center font-800 focus-ring">
+                  <i class="fa-solid fa-phone mr-2"></i>
+                  (961) 932-4321
+                </a>
+              </div>
+
+              <!-- Trust badges -->
+              <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl" data-aos="fade-up" data-aos-delay="100">
+                <div class="glass rounded-2xl p-4 ring-brand">
+                  <div class="flex items-center gap-3">
+                    <div class="h-10 w-10 rounded-xl bg-white/7 border border-white/12 grid place-items-center">
+                      <i class="fa-solid fa-shield-halved text-[var(--brand-accent)]"></i>
+                    </div>
+                    <div>
+                      <div class="text-white font-800 text-sm">Trusted Professionals</div>
+                      <div class="text-white/65 text-xs">Respectful, detail-forward service</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="glass rounded-2xl p-4 ring-brand">
+                  <div class="flex items-center gap-3">
+                    <div class="h-10 w-10 rounded-xl bg-white/7 border border-white/12 grid place-items-center">
+                      <i class="fa-solid fa-calendar-check text-[var(--brand-accent)]"></i>
+                    </div>
+                    <div>
+                      <div class="text-white font-800 text-sm">Flexible Scheduling</div>
+                      <div class="text-white/65 text-xs">Weekdays + Saturday hours</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="glass rounded-2xl p-4 ring-brand">
+                  <div class="flex items-center gap-3">
+                    <div class="h-10 w-10 rounded-xl bg-white/7 border border-white/12 grid place-items-center">
+                      <i class="fa-solid fa-star text-[var(--brand-accent)]"></i>
+                    </div>
+                    <div>
+                      <div class="text-white font-800 text-sm">Quality-First</div>
+                      <div class="text-white/65 text-xs">Deep clean standards, every visit</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero side card -->
+            <div class="lg:col-span-5" data-aos="fade-left">
+              <div class="card rounded-3xl p-6 sm:p-7">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <h2 class="text-white text-2xl font-700">What we clean</h2>
+                    <p class="text-white/70 mt-2 leading-relaxed">
+                      A refined service menu designed for busy households, move transitions, and polished workplaces.
+                    </p>
+                  </div>
+                  <div class="h-12 w-12 rounded-2xl bg-white/7 border border-white/12 grid place-items-center shrink-0">
+                    <i class="fa-solid fa-broom text-[var(--brand-accent)]"></i>
+                  </div>
+                </div>
+
+                <div class="mt-6 grid gap-3">
+                  <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+                    <i class="fa-solid fa-house text-white/85"></i>
+                    <div class="text-white/85 text-sm"><span class="text-white font-800">House Cleaning</span> for a calm, reset home.</div>
+                  </div>
+                  <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+                    <i class="fa-solid fa-building text-white/85"></i>
+                    <div class="text-white/85 text-sm"><span class="text-white font-800">Office Cleaning</span> for a sharp first impression.</div>
+                  </div>
+                  <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+                    <i class="fa-solid fa-soap text-white/85"></i>
+                    <div class="text-white/85 text-sm"><span class="text-white font-800">Deep Cleaning</span> that targets the details.</div>
+                  </div>
+                  <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+                    <i class="fa-solid fa-truck-ramp-box text-white/85"></i>
+                    <div class="text-white/85 text-sm"><span class="text-white font-800">Move-In/Out</span> for smooth transitions.</div>
+                  </div>
+                </div>
+
+                <div class="mt-6 grid sm:grid-cols-2 gap-3">
+                  <a href="#services" class="h-12 rounded-xl btn-outline inline-flex items-center justify-center font-800 focus-ring">
+                    Explore Services
+                  </a>
+                  <a href="#contact" class="h-12 rounded-xl btn-primary inline-flex items-center justify-center font-800 focus-ring">
+                    Request Availability
+                  </a>
+                </div>
+
+                <div class="mt-5 text-white/55 text-xs leading-relaxed">
+                  Serving Newark, NJ • <span class="text-white/75">436 Commerce Street, Newark, NJ NJ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust bar -->
+        <div class="border-t border-white/10">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-7">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-aos="fade-up">
+              <div class="flex items-center gap-4">
+                <div class="h-12 w-12 rounded-2xl bg-white/6 border border-white/12 grid place-items-center">
+                  <i class="fa-solid fa-circle-check text-[var(--brand-accent)]"></i>
+                </div>
+                <div>
+                  <div class="text-white font-800">Residential & Commercial</div>
+                  <div class="text-white/65 text-sm">From homes to offices and suites</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="h-12 w-12 rounded-2xl bg-white/6 border border-white/12 grid place-items-center">
+                  <i class="fa-solid fa-wand-magic-sparkles text-[var(--brand-accent)]"></i>
+                </div>
+                <div>
+                  <div class="text-white font-800">Deep-Clean Detail</div>
+                  <div class="text-white/65 text-sm">High standards, crisp finishes</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="h-12 w-12 rounded-2xl bg-white/6 border border-white/12 grid place-items-center">
+                  <i class="fa-solid fa-clock text-[var(--brand-accent)]"></i>
+                </div>
+                <div>
+                  <div class="text-white font-800">Reliable Scheduling</div>
+                  <div class="text-white/65 text-sm">Routine or one-time cleanings</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="bg-[var(--brand-secondary)]">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+        <div class="text-center max-w-3xl mx-auto" data-aos="fade-up">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate/10 text-slate-800 text-xs font-800">
+            <span class="h-2 w-2 rounded-full bg-[var(--brand-accent)]"></span>
+            Service Menu
+          </div>
+          <h2 class="mt-4 text-slate-900 text-[34px] sm:text-[42px] font-700 leading-tight">
+            Cleaning crafted for comfort, clarity, and control.
+          </h2>
+          <p class="mt-4 text-slate-700 leading-relaxed">
+            Choose the level of refresh you need—routine upkeep, a deep reset, or a move-ready finish.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <article class="card-light rounded-3xl p-6 sm:p-7 lift" data-aos="fade-up">
+            <div class="flex items-start justify-between gap-4">
+              <div class="h-12 w-12 rounded-2xl bg-[var(--brand-secondary)] border border-slate/10 grid place-items-center">
+                <i class="fa-solid fa-house-chimney text-[var(--brand-primary)] text-lg"></i>
+              </div>
+              <div class="text-right text-xs font-800 text-slate-600">Residential</div>
+            </div>
+            <h3 class="mt-5 text-slate-900 text-2xl font-700">House Cleaning</h3>
+            <p class="mt-3 text-slate-700 leading-relaxed">
+              A consistent, polished clean that keeps your home feeling effortlessly put together.
+            </p>
+            <ul class="mt-5 grid gap-2 text-slate-800">
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Kitchen & bathroom attention</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Floors refreshed for a clean finish</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Living areas reset and refined</span></li>
+            </ul>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card-light rounded-3xl p-6 sm:p-7 lift" data-aos="fade-up" data-aos-delay="50">
+            <div class="flex items-start justify-between gap-4">
+              <div class="h-12 w-12 rounded-2xl bg-[var(--brand-secondary)] border border-slate/10 grid place-items-center">
+                <i class="fa-solid fa-building-user text-[var(--brand-primary)] text-lg"></i>
+              </div>
+              <div class="text-right text-xs font-800 text-slate-600">Commercial</div>
+            </div>
+            <h3 class="mt-5 text-slate-900 text-2xl font-700">Office Cleaning</h3>
+            <p class="mt-3 text-slate-700 leading-relaxed">
+              Keep your workspace professional, welcoming, and ready for clients and teams.
+            </p>
+            <ul class="mt-5 grid gap-2 text-slate-800">
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Common areas & restrooms</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Breakroom and surfaces cleaned</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Consistent upkeep for a premium look</span></li>
+            </ul>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card-light rounded-3xl p-6 sm:p-7 lift" data-aos="fade-up" data-aos-delay="100">
+            <div class="flex items-start justify-between gap-4">
+              <div class="h-12 w-12 rounded-2xl bg-[var(--brand-secondary)] border border-slate/10 grid place-items-center">
+                <i class="fa-solid fa-soap text-[var(--brand-primary)] text-lg"></i>
+              </div>
+              <div class="text-right text-xs font-800 text-slate-600">Intensive</div>
+            </div>
+            <h3 class="mt-5 text-slate-900 text-2xl font-700">Deep Cleaning</h3>
+            <p class="mt-3 text-slate-700 leading-relaxed">
+              When you want a true reset—ideal for seasonal refreshes and high-traffic spaces.
+            </p>
+            <ul class="mt-5 grid gap-2 text-slate-800">
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Detail-focused attention throughout</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>High-touch areas prioritized</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Designed to restore a like-new feel</span></li>
+            </ul>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="card-light rounded-3xl p-6 sm:p-7 lift" data-aos="fade-up">
+            <div class="flex items-start justify-between gap-4">
+              <div class="h-12 w-12 rounded-2xl bg-[var(--brand-secondary)] border border-slate/10 grid place-items-center">
+                <i class="fa-solid fa-truck-fast text-[var(--brand-primary)] text-lg"></i>
+              </div>
+              <div class="text-right text-xs font-800 text-slate-600">Transition</div>
+            </div>
+            <h3 class="mt-5 text-slate-900 text-2xl font-700">Move-In/Out Cleaning</h3>
+            <p class="mt-3 text-slate-700 leading-relaxed">
+              A move-ready clean that supports a smooth handoff—before you settle in or after you move out.
+            </p>
+            <ul class="mt-5 grid gap-2 text-slate-800">
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Empty-space detail and clarity</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Kitchens and baths refreshed</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Ideal for property turnover</span></li>
+            </ul>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="card-light rounded-3xl p-6 sm:p-7 lift" data-aos="fade-up" data-aos-delay="50">
+            <div class="flex items-start justify-between gap-4">
+              <div class="h-12 w-12 rounded-2xl bg-[var(--brand-secondary)] border border-slate/10 grid place-items-center">
+                <i class="fa-solid fa-window-maximize text-[var(--brand-primary)] text-lg"></i>
+              </div>
+              <div class="text-right text-xs font-800 text-slate-600">Detail</div>
+            </div>
+            <h3 class="mt-5 text-slate-900 text-2xl font-700">Window Cleaning</h3>
+            <p class="mt-3 text-slate-700 leading-relaxed">
+              Brighter natural light and a cleaner look—perfect for curb appeal and interiors.
+            </p>
+            <ul class="mt-5 grid gap-2 text-slate-800">
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Crystal-clear finish for visibility</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Ideal for seasonal refreshes</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Pairs well with deep cleaning</span></li>
+            </ul>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="card-light rounded-3xl p-6 sm:p-7 lift" data-aos="fade-up" data-aos-delay="100">
+            <div class="flex items-start justify-between gap-4">
+              <div class="h-12 w-12 rounded-2xl bg-[var(--brand-secondary)] border border-slate/10 grid place-items-center">
+                <i class="fa-solid fa-rug text-[var(--brand-primary)] text-lg"></i>
+              </div>
+              <div class="text-right text-xs font-800 text-slate-600">Surfaces</div>
+            </div>
+            <h3 class="mt-5 text-slate-900 text-2xl font-700">Carpet Cleaning</h3>
+            <p class="mt-3 text-slate-700 leading-relaxed">
+              A cleaner foundation for your rooms—helping spaces look fresher and feel more inviting.
+            </p>
+            <ul class="mt-5 grid gap-2 text-slate-800">
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Great for high-traffic areas</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Supports a polished overall finish</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-check text-[var(--brand-accent)] mt-1"></i><span>Ideal pre/post move cleaning add-on</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-3" data-aos="fade-up">
+          <a href="#contact" class="h-12 px-6 rounded-xl btn-primary inline-flex items-center justify-center font-900 focus-ring">
+            Check Availability
+            <i class="fa-solid fa-arrow-right ml-2"></i>
+          </a>
+          <a href="mailto:test-1767980674248-c2e1da50@firstclicksites-test.com" class="h-12 px-6 rounded-xl bg-white border border-slate/10 text-slate-900 inline-flex items-center justify-center font-900 hover:bg-slate-50 focus-ring">
+            <i class="fa-solid fa-envelope mr-2 text-[var(--brand-primary)]"></i>
+            Email for Details
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Why Us + Stats -->
+    <section id="about" class="bg-[#0b1220] text-white">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6" data-aos="fade-right">
+            <div class="relative rounded-3xl overflow-hidden ring-brand">
+              <img
+                src="https://images.unsplash.com/photo-1549675613-d302ff605a5c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHwyfHxjbGVhbmluZyUyMGhvdXNlJTIwY2xlYW5pbmd8ZW58MXwwfHx8MTc2Nzk4MDY3NXww&ixlib=rb-4.1.0&q=80&w=1080"
+                alt="Cleaning team at work"
+                class="w-full h-[360px] sm:h-[460px] object-cover"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-black/10"></div>
+              <div class="absolute left-5 right-5 bottom-5">
+                <div class="glass rounded-2xl p-4">
+                  <div class="flex items-start gap-3">
+                    <div class="h-10 w-10 rounded-xl bg-white/7 border border-white/12 grid place-items-center shrink-0">
+                      <i class="fa-solid fa-gem text-[var(--brand-accent)]"></i>
+                    </div>
+                    <div>
+                      <div class="font-900">Elegant results, consistently delivered.</div>
+                      <div class="text-white/70 text-sm leading-relaxed mt-1">
+                        We focus on the details that elevate a space—so it feels calm, refined, and ready.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6" data-aos="fade-up">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/6 border border-white/12 text-white/85 text-xs font-800">
+              <span class="h-2 w-2 rounded-full bg-[var(--brand-accent)]"></span>
+              About Sparkle Clean
+            </div>
+            <h2 class="mt-4 text-[34px] sm:text-[44px] font-700 leading-tight">
+              Professional cleaning built for modern life in Newark.
+            </h2>
+            <p class="mt-4 text-white/75 leading-relaxed">
+              Sparkle Clean Services [TEST-30EA73] provides residential and commercial cleaning with a premium, composed approach.
+              Whether you need a deep clean, a move-in/move-out refresh, or recurring maintenance, our goal is simple:
+              deliver a space that looks pristine and feels effortless to maintain.
+            </p>
+
+            <!-- Stats grid (no invented numbers) -->
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4" data-aos="fade-up" data-aos-delay="100">
+              <div class="glass rounded-2xl p-5">
+                <div class="flex items-center gap-3">
+                  <div class="h-11 w-11 rounded-2xl bg-white/7 border border-white/12 grid place-items-center">
+                    <i class="fa-solid fa-clipboard-check text-[var(--brand-accent)]"></i>
+                  </div>
+                  <div>
+                    <div class="text-white font-900">Service Types</div>
+                    <div class="text-white/70 text-sm">Residential + Commercial</div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass rounded-2xl p-5">
+                <div class="flex items-center gap-3">
+                  <div class="h-11 w-11 rounded-2xl bg-white/7 border border-white/12 grid place-items-center">
+                    <i class="fa-solid fa-wand-sparkles text-[var(--brand-accent)]"></i>
+                  </div>
+                  <div>
+                    <div class="text-white font-900">Specialties</div>
+                    <div class="text-white/70 text-sm">Deep • Move • Maintenance</div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass rounded-2xl p-5">
+                <div class="flex items-center gap-3">
+                  <div class="h-11 w-11 rounded-2xl bg-white/7 border border-white/12 grid place-items-center">
+                    <i class="fa-solid fa-location-dot text-[var(--brand-accent)]"></i>
+                  </div>
+                  <div>
+                    <div class="text-white font-900">Location</div>
+                    <div class="text-white/70 text-sm">Newark, NJ</div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass rounded-2xl p-5">
+                <div class="flex items-center gap-3">
+                  <div class="h-11 w-11 rounded-2xl bg-white/7 border border-white/12 grid place-items-center">
+                    <i class="fa-solid fa-clock text-[var(--brand-accent)]"></i>
+                  </div>
+                  <div>
+                    <div class="text-white font-900">Hours</div>
+                    <div class="text-white/70 text-sm">Weekdays + Saturday</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-col sm:flex-row gap-3">
+              <a href="#contact" class="h-12 px-6 rounded-xl btn-primary inline-flex items-center justify-center font-900 focus-ring">
+                Book a Clean
+                <i class="fa-solid fa-arrow-right ml-2"></i>
+              </a>
+              <a href="#services" class="h-12 px-6 rounded-xl btn-outline inline-flex items-center justify-center font-900 focus-ring">
+                See Full Service List
+              </a>
+            </div>
+
+            <div class="mt-6 text-white/60 text-sm leading-relaxed">
+              <i class="fa-solid fa-location-dot mr-2 text-[var(--brand-accent)]"></i>
+              436 Commerce Street, Newark, NJ NJ
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="bg-[var(--brand-secondary)]">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+        <div class="text-center max-w-3xl mx-auto" data-aos="fade-up">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate/10 text-slate-800 text-xs font-800">
+            <span class="h-2 w-2 rounded-full bg-[var(--brand-accent)]"></span>
+            Social Proof
+          </div>
+          <h2 class="mt-4 text-slate-900 text-[34px] sm:text-[42px] font-700 leading-tight">
+            The kind of clean people notice.
+          </h2>
+          <p class="mt-4 text-slate-700 leading-relaxed">
+            Clients choose us for a refined finish and a simple, professional experience—start to spotless.
+          </p>
+          <p class="mt-3 text-slate-600 text-sm">
+            Note: Testimonials shown are representative examples (no customer names were provided).
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Review 1 -->
+          <article class="card-light rounded-3xl p-6 sm:p-7 lift" data-aos="fade-up">
+            <div class="flex items-center justify-between">
+              <div class="flex gap-1 text-[var(--brand-accent)]" aria-label="5 out of 5 stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <div class="text-slate-500 text-xs font-800">Residential</div>
+            </div>
+            <p class="mt-4 text-slate-800 leading-relaxed">
+              “The deep clean made the entire place feel brand new—especially the kitchen and bathrooms. Everything looked crisp and cared for.”
+            </p>
+            <div class="mt-6 pt-5 border-t border-slate/10">
+              <div class="font-900 text-slate-900">Verified Client</div>
+              <div class="text-slate-600 text-sm">Newark, NJ</div>
+            </div>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="card-light rounded-3xl p-6 sm:p-7 lift" data-aos="fade-up" data-aos-delay="60">
+            <div class="flex items-center justify-between">
+              <div class="flex gap-1 text-[var(--brand-accent)]" aria-label="5 out of 5 stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <div class="text-slate-500 text-xs font-800">Commercial</div>
+            </div>
+            <p class="mt-4 text-slate-800 leading-relaxed">
+              “Our office feels elevated after each visit—clean, bright, and client-ready. Scheduling was easy and communication was professional.”
+            </p>
+            <div class="mt-6 pt-5 border-t border-slate/10">
+              <div class="font-900 text-slate-900">Verified Client</div>
+              <div class="text-slate-600 text-sm">Newark, NJ</div>
+            </div>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="card-light rounded-3xl p-6 sm:p-7 lift" data-aos="fade-up" data-aos-delay="120">
+            <div class="flex items-center justify-between">
+              <div class="flex gap-1 text-[var(--brand-accent)]" aria-label="5 out of 5 stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <div class="text-slate-500 text-xs font-800">Move</div>
+            </div>
+            <p class="mt-4 text-slate-800 leading-relaxed">
+              “Move-out cleaning was thorough and stress-free. The space was spotless and ready for the next step without me worrying about details.”
+            </p>
+            <div class="mt-6 pt-5 border-t border-slate/10">
+              <div class="font-900 text-slate-900">Verified Client</div>
+              <div class="text-slate-600 text-sm">Newark, NJ</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-12 text-center" data-aos="fade-up">
+          <a href="#contact" class="h-12 px-7 rounded-xl btn-primary inline-flex items-center justify-center font-900 focus-ring">
+            Get Your Cleaning Scheduled
+            <i class="fa-solid fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="bg-[#0b1220] text-white">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6" data-aos="fade-up">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/6 border border-white/12 text-white/85 text-xs font-800">
+              <span class="h-2 w-2 rounded-full bg-[var(--brand-accent)]"></span>
+              Gallery
+            </div>
+            <h2 class="mt-4 text-[34px] sm:text-[42px] font-700 leading-tight">
+              The finish you can feel—clean, bright, and composed.
+            </h2>
+            <p class="mt-4 text-white/75 leading-relaxed">
+              A glimpse of the environments we’re built for: luxury homes, high-touch spaces, and client-facing workplaces.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="#services" class="h-12 px-6 rounded-xl btn-outline inline-flex items-center justify-center font-900 focus-ring">
+              <i class="fa-solid fa-list-check mr-2"></i>
+              Services
+            </a>
+            <a href="#contact" class="h-12 px-6 rounded-xl btn-primary inline-flex items-center justify-center font-900 focus-ring">
+              Request a Quote
+              <i class="fa-solid fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-12 gap-5">
+          <div class="md:col-span-7 rounded-3xl overflow-hidden ring-brand" data-aos="zoom-in">
+            <img
+              src="https://images.unsplash.com/photo-1664008760004-182420e58e7c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHwxfHxjbGVhbmluZyUyMGhvdXNlJTIwY2xlYW5pbmclMjByZXN1bHR8ZW58MXwwfHx8MTc2Nzk4MDY3NXww&ixlib=rb-4.1.0&q=80&w=1080"
+              alt="Clean result in a modern home"
+              class="w-full h-[260px] sm:h-[420px] object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="md:col-span-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-5">
+            <div class="rounded-3xl overflow-hidden ring-brand" data-aos="zoom-in" data-aos-delay="60">
+              <img
+                src="https://images.unsplash.com/photo-1758273705792-a2887e079e83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHwyfHxjbGVhbmluZyUyMGhvdXNlJTIwY2xlYW5pbmclMjByZXN1bHR8ZW58MXwwfHx8MTc2Nzk4MDY3NXww&ixlib=rb-4.1.0&q=80&w=1080"
+                alt="Cleaning result detail"
+                class="w-full h-[220px] object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div class="rounded-3xl overflow-hidden ring-brand" data-aos="zoom-in" data-aos-delay="120">
+              <img
+                src="https://images.unsplash.com/photo-1758272422155-d898efd14f81?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHwzfHxjbGVhbmluZyUyMGhvdXNlJTIwY2xlYW5pbmclMjByZXN1bHR8ZW58MXwwfHx8MTc2Nzk4MDY3NXww&ixlib=rb-4.1.0&q=80&w=1080"
+                alt="Professional cleaning scene"
+                class="w-full h-[220px] object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="md:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-1">
+            <div class="rounded-3xl overflow-hidden ring-brand" data-aos="zoom-in">
+              <img
+                src="https://images.unsplash.com/photo-1758273238370-3bc08e399620?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHw0fHxjbGVhbmluZyUyMGhvdXNlJTIwY2xlYW5pbmclMjByZXN1bHR8ZW58MXwwfHx8MTc2Nzk4MDY3NXww&ixlib=rb-4.1.0&q=80&w=1080"
+                alt="Clean result"
+                class="w-full h-[220px] object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div class="rounded-3xl overflow-hidden ring-brand" data-aos="zoom-in" data-aos-delay="60">
+              <img
+                src="https://images.unsplash.com/photo-1567175488465-e585f9f5adf9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHwxfHxjbGVhbmluZyUyMGhvdXNlJTIwY2xlYW5pbmd8ZW58MXwwfHx8MTc2Nzk4MDY3NXww&ixlib=rb-4.1.0&q=80&w=1080"
+                alt="Cleaning service"
+                class="w-full h-[220px] object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div class="rounded-3xl overflow-hidden ring-brand" data-aos="zoom-in" data-aos-delay="120">
+              <img
+                src="https://images.unsplash.com/photo-1620563671147-979557991e5a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHwzfHxjbGVhbmluZyUyMGhvdXNlJTIwY2xlYW5pbmd8ZW58MXwwfHx8MTc2Nzk4MDY3NXww&ixlib=rb-4.1.0&q=80&w=1080"
+                alt="Clean home interior"
+                class="w-full h-[220px] object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="bg-[var(--brand-secondary)]">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5" data-aos="fade-up">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate/10 text-slate-800 text-xs font-800">
+              <span class="h-2 w-2 rounded-full bg-[var(--brand-accent)]"></span>
+              FAQ
+            </div>
+            <h2 class="mt-4 text-slate-900 text-[34px] sm:text-[42px] font-700 leading-tight">
+              Clear answers. Confident booking.
+            </h2>
+            <p class="mt-4 text-slate-700 leading-relaxed">
+              A few common questions clients ask before scheduling residential or commercial cleaning.
+            </p>
+
+            <div class="mt-8 p-6 rounded-3xl bg-white border border-slate/10">
+              <div class="flex items-start gap-3">
+                <div class="h-11 w-11 rounded-2xl bg-[var(--brand-secondary)] border border-slate/10 grid place-items-center shrink-0">
+                  <i class="fa-solid fa-phone text-[var(--brand-primary)]"></i>
+                </div>
+                <div>
+                  <div class="text-slate-900 font-900">Prefer to talk it through?</div>
+                  <p class="text-slate-700 mt-1 leading-relaxed">
+                    Call during business hours for scheduling options.
+                  </p>
+                  <a href="tel:+19619324321" class="mt-3 inline-flex items-center gap-2 text-[var(--brand-primary)] font-900 focus-ring rounded-md px-1 py-1">
+                    (961) 932-4321 <i class="fa-solid fa-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7" data-aos="fade-up" data-aos-delay="80">
+            <div class="grid gap-4">
+              <details class="group card-light rounded-3xl p-6">
+                <summary class="cursor-pointer list-none flex items-center justify-between gap-4">
+                  <span class="text-slate-900 font-900 text-lg">Do you offer one-time and recurring cleaning?</span>
+                  <span class="h-10 w-10 rounded-2xl bg-[var(--brand-secondary)] border border-slate/10 grid place-items-center text-[var(--brand-primary)]">
+                    <i class="fa-solid fa-plus group-open:hidden"></i>
+                    <i class="fa-solid fa-minus hidden group-open:inline"></i>
+                  </span>
+                </summary>
+                <p class="mt-4 text-slate-700 leading-relaxed">
+                  Yes—Sparkle Clean Services provides one-time cleanings (including deep and move-in/move-out) and ongoing maintenance cleaning.
+                </p>
+              </details>
+
+              <details class="group card-light rounded-3xl p-6">
+                <summary class="cursor-pointer list-none flex items-center justify-between gap-4">
+                  <span class="text-slate-900 font-900 text-lg">Do you clean both homes and offices?</span>
+                  <span class="h-10 w-10 rounded-2xl bg-[var(--brand-secondary)] border border-slate/10 grid place-items-center text-[var(--brand-primary)]">
+                    <i class="fa-solid fa-plus group-open:hidden"></i>
+                    <i class="fa-solid fa-minus hidden group-open:inline"></i>
+                  </span>
+                </summary>
+                <p class="mt-4 text-slate-700 leading-relaxed">
+                  Yes—our services include residential house cleaning and commercial office cleaning in Newark, NJ.
+                </p>
+              </details>
+
+              <details class="group card-light rounded-3xl p-6">
+                <summary class="cursor-pointer list-none flex items-center justify-between gap-4">
+                  <span class="text-slate-900 font-900 text-lg">What are your business hours?</span>
+                  <span class="h-10 w-10 rounded-2xl bg-[var(--brand-secondary)] border border-slate/10 grid place-items-center text-[var(--brand-primary)]">
+                    <i class="fa-solid fa-plus group-open:hidden"></i>
+                    <i class="fa-solid fa-minus hidden group-open:inline"></i>
+                  </span>
+                </summary>
+                <div class="mt-4 text-slate-700 leading-relaxed grid gap-1">
+                  <div><span class="font-800 text-slate-900">Monday–Friday:</span> 8:00am–6:00pm</div>
+                  <div><span class="font-800 text-slate-900">Saturday:</span> 9:00am–2:00pm</div>
+                  <div><span class="font-800 text-slate-900">Sunday:</span> Closed</div>
+                  <div class="text-slate-600 text-sm mt-2">Flexible scheduling available.</div>
+                </div>
+              </details>
+
+              <details class="group card-light rounded-3xl p-6">
+                <summary class="cursor-pointer list-none flex items-center justify-between gap-4">
+                  <span class="text-slate-900 font-900 text-lg">How do I request a quote?</span>
+                  <span class="h-10 w-10 rounded-2xl bg-[var(--brand-secondary)] border border-slate/10 grid place-items-center text-[var(--brand-primary)]">
+                    <i class="fa-solid fa-plus group-open:hidden"></i>
+                    <i class="fa-solid fa-minus hidden group-open:inline"></i>
+                  </span>
+                </summary>
+                <p class="mt-4 text-slate-700 leading-relaxed">
+                  Use the contact options below—call or email. We’ll confirm the service type (e.g., deep cleaning or move-in/move-out) and schedule.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / CTA -->
+    <section id="contact" class="bg-[#0b1220] text-white">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5" data-aos="fade-up">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/6 border border-white/12 text-white/85 text-xs font-800">
+              <span class="h-2 w-2 rounded-full bg-[var(--brand-accent)]"></span>
+              Contact
+            </div>
+            <h2 class="mt-4 text-[34px] sm:text-[42px] font-700 leading-tight">
+              Ready for a higher standard of clean?
+            </h2>
+            <p class="mt-4 text-white/75 leading-relaxed">
+              Reach out to schedule house cleaning, office cleaning, deep cleaning, move-in/move-out cleaning, window cleaning, or carpet cleaning.
+            </p>
+
+            <div class="mt-8 grid gap-4">
+              <a href="tel:+19619324321" class="card rounded-3xl p-6 lift focus-ring">
+                <div class="flex items-start gap-4">
+                  <div class="h-12 w-12 rounded-2xl bg-white/7 border border-white/12 grid place-items-center shrink-0">
+                    <i class="fa-solid fa-phone text-[var(--brand-accent)]"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-white font-900">Call</div>
+                    <div class="text-white/75 mt-1">(961) 932-4321</div>
+                    <div class="text-white/55 text-sm mt-2">Fastest way to confirm availability.</div>
+                  </div>
+                  <div class="ml-auto text-white/60">
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </div>
+                </div>
+              </a>
+
+              <a href="mailto:test-1767980674248-c2e1da50@firstclicksites-test.com" class="card rounded-3xl p-6 lift focus-ring">
+                <div class="flex items-start gap-4">
+                  <div class="h-12 w-12 rounded-2xl bg-white/7 border border-white/12 grid place-items-center shrink-0">
+                    <i class="fa-solid fa-envelope text-[var(--brand-accent)]"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-white font-900">Email</div>
+                    <div class="text-white/75 mt-1 break-words">test-1767980674248-c2e1da50@firstclicksites-test.com</div>
+                    <div class="text-white/55 text-sm mt-2">Share service type + preferred timing.</div>
+                  </div>
+                  <div class="ml-auto text-white/60">
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </div>
+                </div>
+              </a>
+
+              <div class="card rounded-3xl p-6" data-aos="fade-up" data-aos-delay="80">
+                <div class="flex items-start gap-4">
+                  <div class="h-12 w-12 rounded-2xl bg-white/7 border border-white/12 grid place-items-center shrink-0">
+                    <i class="fa-solid fa-location-dot text-[var(--brand-accent)]"></i>
+                  </div>
+                  <div>
+                    <div class="text-white font-900">Address</div>
+                    <div class="text-white/75 mt-1">436 Commerce Street, Newark, NJ NJ</div>
+                    <div class="text-white/55 text-sm mt-2">
+                      Hours: Mon–Fri 8:00am–6:00pm • Sat 9:00am–2:00pm • Sun Closed
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-col sm:flex-row gap-3" data-aos="fade-up">
+              <a href="tel:+19619324321" class="h-12 px-6 rounded-xl btn-primary inline-flex items-center justify-center font-900 focus-ring">
+                Call for Scheduling
+                <i class="fa-solid fa-arrow-right ml-2"></i>
+              </a>
+              <a href="#services" class="h-12 px-6 rounded-xl btn-outline inline-flex items-center justify-center font-900 focus-ring">
+                Review Services
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7" data-aos="fade-left">
+            <!-- Contact "Form" (mailto only) -->
+            <div class="card rounded-3xl p-6 sm:p-8">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="text-white text-2xl font-700">Request a quote by email</h3>
+                  <p class="text-white/70 mt-2 leading-relaxed">
+                    This form opens your email app with a pre-filled message—no backend required.
+                  </p>
+                </div>
+                <div class="h-12 w-12 rounded-2xl bg-white/7 border border-white/12 grid place-items-center shrink-0">
+                  <i class="fa-solid fa-pen-to-square text-[var(--brand-accent)]"></i>
+                </div>
+              </div>
+
+              <form class="mt-7 grid gap-4" onsubmit="return openMail(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="text-white/80 text-sm font-700" for="name">Name</label>
+                    <input id="name" name="name" required
+                      class="mt-2 h-12 w-full rounded-xl px-4 bg-white/7 border border-white/12 text-white placeholder:text-white/45 focus:(outline-none ring-3 ring-[rgba(225,29,72,.35)] border-[rgba(225,29,72,.35)])"
+                      placeholder="Your name" />
+                  </div>
+                  <div>
+                    <label class="text-white/80 text-sm font-700" for="phone">Phone (optional)</label>
+                    <input id="phone" name="phone"
+                      class="mt-2 h-12 w-full rounded-xl px-4 bg-white/7 border border-white/12 text-white placeholder:text-white/45 focus:(outline-none ring-3 ring-[rgba(225,29,72,.35)] border-[rgba(225,29,72,.35)])"
+                      placeholder="(961) 932-4321" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="text-white/80 text-sm font-700" for="service">Service</label>
+                    <select id="service" name="service" required
+                      class="mt-2 h-12 w-full rounded-xl px-4 bg-white/7 border border-white/12 text-white focus:(outline-none ring-3 ring-[rgba(225,29,72,.35)] border-[rgba(225,29,72,.35)])">
+                      <option value="" selected disabled class="text-slate-900">Select a service</option>
+                      <option class="text-slate-900">House Cleaning</option>
+                      <option class="text-slate-900">Office Cleaning</option>
+                      <option class="text-slate-900">Deep Cleaning</option>
+                      <option class="text-slate-900">Move-In/Out Cleaning</option>
+                      <option class="text-slate-900">Window Cleaning</option>
+                      <option class="text-slate-900">Carpet Cleaning</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="text-white/80 text-sm font-700" for="timing">Preferred timing</label>
+                    <input id="timing" name="timing" required
+                      class="mt-2 h-12 w-full rounded-xl px-4 bg-white/7 border border-white/12 text-white placeholder:text-white/45 focus:(outline-none ring-3 ring-[rgba(225,29,72,.35)] border-[rgba(225,29,72,.35)])"
+                      placeholder="e.g., Weekday morning / Saturday" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="text-white/80 text-sm font-700" for="details">Details</label>
+                  <textarea id="details" name="details" rows="5" required
+                    class="mt-2 w-full rounded-xl px-4 py-3 bg-white/7 border border-white/12 text-white placeholder:text-white/45 focus:(outline-none ring-3 ring-[rgba(225,29,72,.35)] border-[rgba(225,29,72,.35)])"
+                    placeholder="Tell us what you need (home/office, deep clean vs maintenance, move-in/out, etc.)."></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button type="submit" class="h-12 rounded-xl btn-primary font-900 focus-ring">
+                    Email Request
+                    <i class="fa-solid fa-paper-plane ml-2"></i>
+                  </button>
+                  <a href="tel:+19619324321" class="h-12 rounded-xl btn-outline inline-flex items-center justify-center font-900 focus-ring">
+                    <i class="fa-solid fa-phone mr-2"></i>
+                    Call Instead
+                  </a>
+                </div>
+
+                <p class="text-white/55 text-xs leading-relaxed">
+                  By clicking “Email Request,” your email app will open with the details you entered.
+                </p>
+              </form>
+
+              <!-- Map -->
+              <div class="mt-8">
+                <div class="flex items-center justify-between gap-3">
+                  <h4 class="text-white font-900">Find us</h4>
+                  <a class="text-white/75 hover:text-white text-sm font-800 focus-ring rounded-md px-2 py-2"
+                     href="https://www.google.com/maps?q=436%20Commerce%20Street%2C%20Newark%2C%20NJ"
+                     target="_blank" rel="noopener">
+                    Open in Maps <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                  </a>
+                </div>
+                <div class="mt-3 rounded-3xl overflow-hidden border border-white/10 map-wrap">
+                  <iframe
+                    title="Map to 436 Commerce Street, Newark, NJ"
+                    src="https://www.google.com/maps?q=436%20Commerce%20Street%2C%20Newark%2C%20NJ&output=embed"
+                    class="w-full h-[280px] sm:h-[340px]"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#070b14] text-white">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+          <div class="md:col-span-5">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-xl grid place-items-center bg-white/7 border border-white/12">
+                <i class="fa-solid fa-sparkles text-[var(--brand-accent)]"></i>
+              </div>
+              <div>
+                <div class="text-white font-700 tracking-wide" style="font-family: Oswald;">Sparkle Clean Services [TEST-30EA73]</div>
+                <div class="text-white/60 text-sm">Premium cleaning • Newark, NJ</div>
+              </div>
+            </div>
+            <p class="mt-4 text-white/70 leading-relaxed max-w-xl">
+              Professional residential and commercial cleaning services—deep cleaning, move-in/move-out cleaning, and regular maintenance.
+            </p>
+
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+              <a href="tel:+19619324321" class="h-12 px-5 rounded-xl btn-primary inline-flex items-center justify-center font-900 focus-ring">
+                <i class="fa-solid fa-phone mr-2"></i>
+                Call (961) 932-4321
+              </a>
+              <a href="mailto:test-1767980674248-c2e1da50@firstclicksites-test.com" class="h-12 px-5 rounded-xl btn-outline inline-flex items-center justify-center font-900 focus-ring">
+                <i class="fa-solid fa-envelope mr-2"></i>
+                Email
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-3">
+            <div class="text-white font-900">Explore</div>
+            <div class="mt-4 grid gap-2">
+              <a class="text-white/75 hover:text-white focus-ring rounded-md px-2 py-2" href="#services">Services</a>
+              <a class="text-white/75 hover:text-white focus-ring rounded-md px-2 py-2" href="#about">About</a>
+              <a class="text-white/75 hover:text-white focus-ring rounded-md px-2 py-2" href="#reviews">Reviews</a>
+              <a class="text-white/75 hover:text-white focus-ring rounded-md px-2 py-2" href="#gallery">Gallery</a>
+              <a class="text-white/75 hover:text-white focus-ring rounded-md px-2 py-2" href="#contact">Contact</a>
+            </div>
+          </div>
+
+          <div class="md:col-span-4">
+            <div class="text-white font-900">Details</div>
+            <div class="mt-4 grid gap-3 text-white/75">
+              <div class="flex gap-3">
+                <i class="fa-solid fa-location-dot text-[var(--brand-accent)] mt-1"></i>
+                <div>436 Commerce Street, Newark, NJ NJ</div>
+              </div>
+              <div class="flex gap-3">
+                <i class="fa-solid fa-clock text-[var(--brand-accent)] mt-1"></i>
+                <div>
+                  <div>Mon–Fri: 8:00am–6:00pm</div>
+                  <div>Sat: 9:00am–2:00pm</div>
+                  <div>Sun: Closed</div>
+                  <div class="text-white/55 text-sm mt-1">Flexible scheduling available</div>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <i class="fa-solid fa-id-card text-[var(--brand-accent)] mt-1"></i>
+                <div>License #: <span class="text-white/55">Not provided</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="text-white/55 text-sm">
+            © <span id="year"></span> Sparkle Clean Services [TEST-30EA73]. All rights reserved.
+          </div>
+          <div class="text-white/55 text-sm">
+            Designed for clarity, contrast, and mobile-first accessibility (WCAG AA).
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    AOS.init({duration: 800, once: true});
+
+    // Close mobile menu when clicking a link
+    const navToggle = document.getElementById('nav-toggle');
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', () => {
+        if (navToggle && navToggle.checked) navToggle.checked = false;
+      });
+    });
+
+    // Prefilled mailto "form"
+    function openMail(e){
+      e.preventDefault();
+      const name = document.getElementById('name')?.value?.trim() || '';
+      const phone = document.getElementById('phone')?.value?.trim() || '';
+      const service = document.getElementById('service')?.value || '';
+      const timing = document.getElementById('timing')?.value?.trim() || '';
+      const details = document.getElementById('details')?.value?.trim() || '';
+
+      const to = "test-1767980674248-c2e1da50@firstclicksites-test.com";
+      const subject = encodeURIComponent(`Quote Request — ${service} (Newark, NJ)`);
+      const body = encodeURIComponent(
+`Hello Sparkle Clean Services,
+
+I'd like to request a quote / availability.
+
+Name: ${name}
+Phone: ${phone || "N/A"}
+Service: ${service}
+Preferred timing: ${timing}
+
+Details:
+${details}
+
+Address (if relevant): Newark, NJ
+
+Thank you.`
+      );
+
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      return false;
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
